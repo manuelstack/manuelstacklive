@@ -29,15 +29,25 @@
       }
     </style>
     <script>
-      // Polyfill process.env for browser environments
+      // ==========================================
+      // MANUELSTACK LIVE - CONFIGURATION
+      // ==========================================
+      
+      // Polyfill for browser environments
       window.process = window.process || {};
       window.process.env = window.process.env || {};
       window.process.env.NODE_ENV = 'production';
-      
-      // --- CONFIGURATION ---
-      // If you are running this locally after exporting, uncomment the line below 
-      // and replace 'YOUR_API_KEY_HERE' with your actual Google GenAI API Key.
-      // window.process.env.API_KEY = 'YOUR_API_KEY_HERE';
+
+      // [DEPLOYMENT INSTRUCTIONS]
+      // To run this app online (e.g., Netlify, Vercel, GitHub Pages):
+      // 1. Get a key from: https://aistudio.google.com/app/apikey
+      // 2. Uncomment the line below.
+      // 3. Replace 'YOUR_API_KEY_HERE' with your actual key.
+      // 4. IMPORTANT: In Google Cloud Console, restrict this key to your website domain
+      //    to prevent unauthorized use.
+
+      window.process.env.API_KEY = 'AIzaSyDUThpFCR9H8WFWZpjLs2ChzB3zyGXI2Yg';
+
     </script>
   <script type="importmap">
 {
