@@ -87,11 +87,17 @@ export function useLiveSession({ onDisconnect }: UseLiveSessionProps) {
     setErrorMessage('');
 
     try {
+      // 0. Validate API Key
+      const apiKey = process.env.API_KEY;
+      if (!apiKey) {
+        throw new Error("API_KEY not found in environment. If running locally, please check index.html to set your key.");
+      }
+
+      // 1. Get Microphone Access FIRST
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         throw new Error("Your browser does not support audio recording.");
       }
 
-      // 1. Get Microphone Access FIRST (most likely point of failure)
       // This prompt must happen before we create AudioContexts in some browsers
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       
@@ -121,7 +127,7 @@ export function useLiveSession({ onDisconnect }: UseLiveSessionProps) {
       analyser.connect(outputCtx.destination);
 
       // 4. Initialize Gemini Client
-      const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+      const ai = new GoogleGenAI({ apiKey });
       
       // 5. Connect to Live API
       const sessionPromise = ai.live.connect({

@@ -104,15 +104,26 @@ export default function App() {
                 <div className="flex flex-col items-center justify-center min-h-[60vh] relative animation-scale-up">
                     
                     {isError ? (
-                        <div className="text-center p-8 bg-red-500/10 border border-red-500/20 rounded-3xl max-w-md">
+                        <div className="text-center p-8 bg-red-500/10 border border-red-500/20 rounded-3xl max-w-md shadow-2xl shadow-red-500/5">
                             <div className="text-red-400 mb-4 text-3xl">⚠️</div>
-                            <h3 className="text-stone-200 font-bold text-xl mb-2">Microphone Error</h3>
+                            <h3 className="text-stone-200 font-bold text-xl mb-2">Connection Error</h3>
                             <p className="text-stone-400 mb-6 leading-relaxed">
                                 {errorMessage}
                             </p>
-                            <p className="text-stone-500 text-sm mb-6">
-                                Please ensure you have allowed microphone access in your browser and system settings.
-                            </p>
+                            
+                            {errorMessage.includes("API_KEY") ? (
+                                <div className="text-stone-500 text-sm mb-6 bg-stone-900/50 p-4 rounded-xl text-left font-mono border border-stone-800">
+                                    <p className="mb-2 font-bold text-stone-400">To fix this locally:</p>
+                                    1. Open <span className="text-orange-400">index.html</span><br/>
+                                    2. Uncomment <span className="text-orange-400">window.process.env.API_KEY</span><br/>
+                                    3. Paste your key and save.
+                                </div>
+                            ) : (
+                                <p className="text-stone-500 text-sm mb-6">
+                                    Please ensure you have allowed microphone access in your browser settings.
+                                </p>
+                            )}
+                            
                             <button 
                                 onClick={() => setActiveScenario(null)}
                                 className="px-6 py-3 bg-stone-800 hover:bg-stone-700 text-stone-200 rounded-xl transition-colors font-medium border border-stone-700"
