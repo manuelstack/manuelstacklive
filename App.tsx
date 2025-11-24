@@ -41,6 +41,12 @@ export default function App() {
     }
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter') {
+        handleManualApiKey();
+    }
+  };
+
   // Timer Logic
   useEffect(() => {
     let interval: ReturnType<typeof setInterval>;
@@ -115,7 +121,7 @@ export default function App() {
                 <div className="flex flex-col items-center justify-center min-h-[60vh] relative animation-scale-up">
                     
                     {isError ? (
-                        <div className="text-center p-8 bg-red-500/10 border border-red-500/20 rounded-3xl max-w-md shadow-2xl shadow-red-500/5">
+                        <div className="text-center p-8 bg-red-500/10 border border-red-500/20 rounded-3xl max-w-md w-full shadow-2xl shadow-red-500/5 mx-4">
                             <div className="text-red-400 mb-4 text-3xl">⚠️</div>
                             <h3 className="text-stone-200 font-bold text-xl mb-2">Connection Error</h3>
                             <p className="text-stone-400 mb-6 leading-relaxed">
@@ -129,6 +135,7 @@ export default function App() {
                                         ref={apiKeyInputRef}
                                         type="password" 
                                         placeholder="AIzaSy..." 
+                                        onKeyDown={handleKeyDown}
                                         className="w-full bg-stone-950 border border-stone-700 rounded-lg px-3 py-2 text-stone-200 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 mb-3 font-mono text-sm"
                                     />
                                     <button 

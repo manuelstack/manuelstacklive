@@ -88,7 +88,9 @@ export function useLiveSession({ onDisconnect }: UseLiveSessionProps) {
 
     try {
       // 0. Validate API Key
-      const apiKey = process.env.API_KEY;
+      // strictly check window.process for runtime injection support
+      const apiKey = (window as any).process?.env?.API_KEY || process.env.API_KEY;
+      
       if (!apiKey) {
         throw new Error("API_KEY not found in environment. If running locally, please check index.html to set your key.");
       }
@@ -114,6 +116,11 @@ export function useLiveSession({ onDisconnect }: UseLiveSessionProps) {
       const inputCtx = new AudioContextConstructor({ sampleRate: 16000 });
       const outputCtx = new AudioContextConstructor({ sampleRate: 24000 });
       
+      // Mobile Safari fix: Context state is often 'suspended'
+      if (outputCtx.state === 'suspended') {
+        await outputCtx.resume();
+      }
+
       inputAudioContextRef.current = inputCtx;
       outputAudioContextRef.current = outputCtx;
 
