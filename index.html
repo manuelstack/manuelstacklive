@@ -28,6 +28,10 @@
         border-radius: 4px;
       }
     </style>
+    <script>
+      // Polyfill process.env for browser environments to prevent crashes
+      window.process = window.process || { env: { NODE_ENV: 'production' } };
+    </script>
   <script type="importmap">
 {
   "imports": {
@@ -41,5 +45,6 @@
 </head>
   <body>
     <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
   </body>
 </html>
