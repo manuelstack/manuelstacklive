@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { SCENARIOS } from './constants';
 import { Scenario } from './types';
 import { ScenarioCard } from './components/ScenarioCard';
@@ -10,6 +10,7 @@ export default function App() {
   const [activeScenario, setActiveScenario] = useState<Scenario | null>(null);
   const [hasInteracted, setHasInteracted] = useState(false);
   const [timeLeft, setTimeLeft] = useState(0);
+  const apiKeyInputRef = useRef<HTMLInputElement>(null);
 
   const { 
     connect, 
@@ -28,6 +29,16 @@ export default function App() {
     // Set 3 minute timer (180 seconds)
     setTimeLeft(180);
     connect(scenario);
+  };
+
+  const handleManualApiKey = () => {
+    if (apiKeyInputRef.current && apiKeyInputRef.current.value) {
+        // Set the key globally for the session
+        (window as any).process.env.API_KEY = apiKeyInputRef.current.value.trim();
+        if (activeScenario) {
+            connect(activeScenario);
+        }
+    }
   };
 
   // Timer Logic
@@ -112,11 +123,23 @@ export default function App() {
                             </p>
                             
                             {errorMessage.includes("API_KEY") ? (
-                                <div className="text-stone-500 text-sm mb-6 bg-stone-900/50 p-4 rounded-xl text-left font-mono border border-stone-800">
-                                    <p className="mb-2 font-bold text-stone-400">To fix this locally:</p>
-                                    1. Open <span className="text-orange-400">index.html</span><br/>
-                                    2. Uncomment <span className="text-orange-400">window.process.env.API_KEY</span><br/>
-                                    3. Paste your key and save.
+                                <div className="text-stone-500 text-sm mb-6 bg-stone-900/50 p-4 rounded-xl text-left border border-stone-800">
+                                    <p className="mb-3 font-bold text-stone-300">Enter API Key to Continue:</p>
+                                    <input 
+                                        ref={apiKeyInputRef}
+                                        type="password" 
+                                        placeholder="AIzaSy..." 
+                                        className="w-full bg-stone-950 border border-stone-700 rounded-lg px-3 py-2 text-stone-200 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 mb-3 font-mono text-sm"
+                                    />
+                                    <button 
+                                        onClick={handleManualApiKey}
+                                        className="w-full bg-orange-600 hover:bg-orange-500 text-white font-medium py-2 rounded-lg transition-colors shadow-lg shadow-orange-500/20"
+                                    >
+                                        Save & Retry
+                                    </button>
+                                    <p className="mt-3 text-xs text-stone-600">
+                                        Key is stored temporarily in memory only.
+                                    </p>
                                 </div>
                             ) : (
                                 <p className="text-stone-500 text-sm mb-6">
