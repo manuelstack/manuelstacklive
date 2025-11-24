@@ -1,0 +1,7 @@
+{
+  "name": "LingoLive",
+  "description": "A real-time AI language learning partner using Gemini 2.5 Live API for immersive conversational practice.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
